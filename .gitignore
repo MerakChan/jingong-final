@@ -1,0 +1,119 @@
+# 操作系统文件
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 编辑器文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 编译文件
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.tox/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# 虚拟环境
+venv/
+env/
+.env
+.env.local
+.env.*.local
+
+# 日志文件
+logs/
+*.log
+*.err
+*.out
+
+# 数据库文件
+*.db
+*.sqlite
+*.sqlite3
+
+# 临时文件
+*.tmp
+*.temp
+*.pid
+
+# 小程序文件
+miniprogram_npm/
+node_modules/
+*.js.map
+*.json.map
+
+# 配置文件
+*.conf
+*.config
+*.properties
+
+# 测试文件
+*.test
+*.spec.js
+*.spec.ts
+
+# 备份文件
+*.bak
+*.backup
+*.old
+
+# 压缩文件
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# 证书文件
+*.pem
+*.key
+*.crt
+*.p12
+
+# 开发工具
+*.sublime-project
+*.sublime-workspace
+
+# 项目特定
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.tox/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# 后端特定
+backend/core/config.py
+backend/.env
+
+# 前端特定
+jingong-work/.env
+jingong-work/project.config.json
+
+# 临时脚本
+*.sh
+*.bat
+*.cmd
+
+# 输出文件
+*.out
+*.result
+*.report
+
+# 其他
+*.swp
+*.swo
+*~

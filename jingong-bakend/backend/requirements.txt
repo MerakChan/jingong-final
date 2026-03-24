@@ -1,0 +1,10 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.0
+SQLAlchemy==2.0.38
+PyMySQL==1.1.1
+pydantic-settings==2.8.1
+aioredis==2.0.1
+redis==5.2.1
+playwright==1.52.0
+python-dotenv==1.0.1
+openai>=1.0.0
