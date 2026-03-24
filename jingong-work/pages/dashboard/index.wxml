@@ -1,0 +1,98 @@
+﻿<view class="dashboard-page">
+  <view class="hero-card">
+    <view class="hero-left">
+      <text class="hero-title">{{i18n.heroTitle}}</text>
+      <text class="hero-subtitle">{{i18n.heroSubtitle}}</text>
+      <view class="hero-status">
+        <view class="status-dot"></view>
+        <text class="status-text">{{statusText}}</text>
+        <text class="status-time">{{i18n.updateLabel}} {{updateTime}}</text>
+      </view>
+    </view>
+    <view class="hero-actions">
+      <view class="hero-btn" bindtap="refreshData">{{i18n.refreshBtn}}</view>
+      <view class="hero-btn hero-btn-outline" bindtap="openSettings">{{i18n.sourceBtn}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">{{i18n.loadingText}}</text>
+  </view>
+
+  <view wx:else>
+    <view class="quick-entry-card">
+      <view class="quick-entry-head">
+        <text class="quick-entry-title">{{i18n.quickEntryTitle}}</text>
+      </view>
+      <view class="quick-entry-row">
+        <view class="quick-entry-btn" bindtap="openCompetitor" hover-class="quick-entry-btn-hover">
+          <text class="quick-entry-name">{{i18n.entryCompetitor}}</text>
+          <text class="quick-entry-desc">{{i18n.entryCompetitorDesc}}</text>
+        </view>
+        <view class="quick-entry-btn" bindtap="openSentiment" hover-class="quick-entry-btn-hover">
+          <text class="quick-entry-name">{{i18n.entrySentiment}}</text>
+          <text class="quick-entry-desc">{{i18n.entrySentimentDesc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="kpi-row">
+      <kpi-card
+        title="实时GMV"
+        value="{{kpiGmvDisplay}}"
+        unit="元"
+        change=""
+        positive="{{true}}"
+      />
+      <kpi-card
+        title="{{i18n.kpiToday}}"
+        value="{{kpiTodayDisplay}}"
+        unit="{{i18n.kpiUnit}}"
+        change="{{kpiTodayChange}}"
+        positive="{{kpiTodayUp}}"
+      />
+      <kpi-card
+        title="{{i18n.kpiPositive}}"
+        value="{{kpiPositiveDisplay}}"
+        unit="%"
+        change="{{kpiPositiveChange}}"
+        positive="{{kpiPositiveUp}}"
+      />
+    </view>
+
+    <chart-card title="{{i18n.chartPlatform}}">
+      <ec-canvas id="platformChart" canvas-id="platformChartCanvas" ec="{{ecPlatform}}" echarts="{{echarts}}"></ec-canvas>
+    </chart-card>
+
+    <chart-card title="{{i18n.chartTrend}}">
+      <ec-canvas id="trendChart" canvas-id="trendChartCanvas" ec="{{ecTrend}}" echarts="{{echarts}}"></ec-canvas>
+    </chart-card>
+
+    <chart-card title="{{i18n.chartPrice}}">
+      <ec-canvas id="priceChart" canvas-id="priceChartCanvas" ec="{{ecPrice}}" echarts="{{echarts}}"></ec-canvas>
+    </chart-card>
+
+    <view class="alert-card">
+      <view class="section-head">
+        <text class="section-title">{{i18n.alertTitle}}</text>
+      </view>
+      <view wx:if="{{alerts.length === 0}}" class="empty-text">{{i18n.noAlert}}</view>
+      <view wx:else class="alert-list">
+        <view class="alert-item" wx:for="{{alerts}}" wx:key="title">
+          <text class="alert-title">{{item.title}}</text>
+          <text class="alert-summary">{{item.summary}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="hotword-card">
+      <view class="section-head">
+        <text class="section-title">{{i18n.hotWordsTitle}}</text>
+      </view>
+      <view class="hotword-wrap">
+        <text class="hotword-chip" wx:for="{{hotWords}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+  </view>
+</view>

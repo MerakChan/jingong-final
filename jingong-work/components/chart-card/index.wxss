@@ -1,0 +1,31 @@
+.chart-card {
+  margin-bottom: 16rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  box-shadow: 0 10rpx 22rpx rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.chart-card-head {
+  padding: 20rpx 20rpx 12rpx;
+  display: flex;
+  align-items: center;
+}
+
+.head-mark {
+  width: 8rpx;
+  height: 28rpx;
+  border-radius: 6rpx;
+  background: #f97316;
+  margin-right: 10rpx;
+}
+
+.chart-title {
+  color: #0f172a;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.chart-body {
+  padding: 0 8rpx 16rpx;
+}

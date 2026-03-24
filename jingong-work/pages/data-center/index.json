@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "数据中心",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "ec-canvas": "../../miniprogram_npm/echarts-for-weixin/index"
+  }
+}

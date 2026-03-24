@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/dashboard/index",
+    "pages/dashboard/data-config",
+    "pages/data-center/index",
+    "pages/competitor/index",
+    "pages/sentiment/index",
+    "pages/report/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "营销数据中台",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F3F6FB"
+  },
+  "tabBar": {
+    "custom": false,
+    "color": "#64748B",
+    "selectedColor": "#F97316",
+    "backgroundColor": "#FFFFFF",
+    "list": [
+      {
+        "pagePath": "pages/dashboard/index",
+        "text": "总览",
+        "iconPath": "images/dashboard.png",
+        "selectedIconPath": "images/dashboard-active.png"
+      },
+      {
+        "pagePath": "pages/data-center/index",
+        "text": "数据中心",
+        "iconPath": "images/sentiment.png",
+        "selectedIconPath": "images/sentiment-active.png"
+      },
+      {
+        "pagePath": "pages/report/index",
+        "text": "报告",
+        "iconPath": "images/report.png",
+        "selectedIconPath": "images/report-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

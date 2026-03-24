@@ -1,0 +1,156 @@
+<view class="page-wrap">
+  <view class="page-head">
+    <view>
+      <text class="page-title">{{i18n.title}}</text>
+      <text class="page-subtitle">{{i18n.subtitle}}</text>
+    </view>
+    <view class="page-back" bindtap="onBack">{{i18n.back}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-dot"></view>
+    <text class="loading-text">{{i18n.loading}}</text>
+  </view>
+
+  <scroll-view wx:else scroll-y class="main-scroll">
+    <view class="card">
+      <view class="module-head">
+        <text class="module-title">{{i18n.sourceTitle}}</text>
+        <view class="source-tip">{{i18n.sourceTip}}</view>
+      </view>
+      <view class="source-button-grid">
+        <view
+          wx:for="{{sourceOptions}}"
+          wx:key="key"
+          class="source-button {{selectedSources.includes(item.key) ? 'source-button-active' : ''}} {{!item.enabled ? 'source-button-disabled' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="toggleSource"
+        >
+          <text class="source-button-title">{{item.label}}</text>
+          <text class="source-button-sub">{{item.en}}</text>
+          <text class="source-button-state">{{selectedSources.includes(item.key) ? i18n.sourceStateSelected : (!item.enabled ? i18n.sourceStateDisabled : i18n.sourceStateIdle)}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">{{i18n.keywordTitle}}</view>
+      <input
+        class="keyword-input"
+        value="{{crawlKeyword}}"
+        placeholder="{{i18n.keywordPlaceholder}}"
+        bindinput="onKeywordInput"
+        bindblur="onKeywordCommit"
+        bindconfirm="onKeywordCommit"
+        confirm-type="done"
+      />
+      <text class="keyword-tip">{{i18n.keywordTip}}</text>
+    </view>
+
+    <view class="card">
+      <view class="card-title">{{i18n.configTitle}}</view>
+
+      <view class="module-head">
+        <text class="module-title">{{i18n.competitorKeyword}}</text>
+        <view class="add-btn" data-type="competitor" bindtap="addKeyword">{{i18n.add}}</view>
+      </view>
+      <view class="tag-wrap">
+        <view class="tag" wx:for="{{competitorKeywords}}" wx:key="*this">
+          <text class="tag-text">{{item}}</text>
+          <text class="tag-close" data-type="competitor" data-index="{{index}}" bindtap="removeKeyword">x</text>
+        </view>
+      </view>
+
+      <view class="module-head second-head">
+        <text class="module-title">{{i18n.sentimentKeyword}}</text>
+        <view class="add-btn" data-type="sentiment" bindtap="addKeyword">{{i18n.add}}</view>
+      </view>
+      <view class="tag-wrap">
+        <view class="tag" wx:for="{{sentimentKeywords}}" wx:key="*this">
+          <text class="tag-text">{{item}}</text>
+          <text class="tag-close" data-type="sentiment" data-index="{{index}}" bindtap="removeKeyword">x</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">{{i18n.taskTitle}}</view>
+      <view class="setting-row">
+        <text class="setting-label">{{i18n.freqLabel}}</text>
+        <view class="freq-wrap">
+          <view class="freq-btn {{crawlFrequency === '30min' ? 'freq-btn-active' : ''}}" data-freq="30min" bindtap="selectFrequency">{{i18n.freq30}}</view>
+          <view class="freq-btn {{crawlFrequency === '1h' ? 'freq-btn-active' : ''}}" data-freq="1h" bindtap="selectFrequency">{{i18n.freq60}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card status-card">
+      <view class="status-info">
+        <view class="status-item">
+          <text class="status-label">{{i18n.lastCrawl}}</text>
+          <text class="status-value">{{lastCrawlTime}}</text>
+        </view>
+        <view class="status-item status-item-center">
+          <text class="status-label">{{i18n.freshness}}</text>
+          <text class="status-value">{{freshness}}</text>
+        </view>
+        <view class="status-item status-item-right">
+          <text class="status-label">{{i18n.totalRecords}}</text>
+          <text class="status-value status-value-highlight">{{totalRecords}}{{i18n.recordUnit}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">{{i18n.sourceStatTitle}}</view>
+      <view class="stats-grid">
+        <view class="stat-box">
+          <text class="stat-name">{{i18n.statXhs}}</text>
+          <text class="stat-num">{{sourceStats.xiaohongshuNoteCount}}</text>
+        </view>
+        <view class="stat-box">
+          <text class="stat-name">{{i18n.statJd}}</text>
+          <text class="stat-num">{{sourceStats.jingdongItemCount}}</text>
+        </view>
+        <view class="stat-box">
+          <text class="stat-name">{{i18n.statBaidu}}</text>
+          <text class="stat-num">{{sourceStats.baiduResultCount}}</text>
+        </view>
+        <view class="stat-box">
+          <text class="stat-name">{{i18n.statDouyin}}</text>
+          <text class="stat-num">{{sourceStats.douyinHotCount}}</text>
+        </view>
+        <view class="stat-box">
+          <text class="stat-name">{{i18n.statCompetitor}}</text>
+          <text class="stat-num">{{sourceStats.competitorBrandCount}}</text>
+        </view>
+        <view class="stat-box">
+          <text class="stat-name">{{i18n.statSocial}}</text>
+          <text class="stat-num">{{sourceStats.socialHotWordCount}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card card-last">
+      <view class="card-title">{{i18n.scheduleTitle}}</view>
+      <view class="schedule-row">
+        <text class="schedule-label">{{i18n.scheduleRunning}}</text>
+        <text class="schedule-value {{schedulerRunning ? 'schedule-on' : 'schedule-off'}}">{{schedulerRunning ? i18n.scheduleOn : i18n.scheduleOff}}</text>
+      </view>
+      <view class="schedule-row">
+        <text class="schedule-label">{{i18n.scheduleInterval}}</text>
+        <text class="schedule-value">{{simulatedIntervalSeconds}} s</text>
+      </view>
+      <view class="schedule-row schedule-row-last">
+        <text class="schedule-label">{{i18n.scheduleNextRun}}</text>
+        <text class="schedule-value">{{nextRunTime}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="bottom-fixed">
+    <view class="crawl-btn {{crawling ? 'crawl-btn-disabled' : ''}}" bindtap="onTriggerCrawl">
+      {{crawling ? i18n.running : i18n.runNow}}
+    </view>
+  </view>
+</view>

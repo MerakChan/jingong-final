@@ -1,0 +1,147 @@
+﻿<view class="data-center-page">
+  <view class="summary-head">
+    <view>
+      <text class="summary-title">{{i18n.title}}</text>
+      <text class="summary-time">{{i18n.updatedAt}} {{updateTime}}</text>
+    </view>
+    <view class="summary-action" bindtap="onRefreshTap">{{i18n.refreshBtn}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">{{i18n.loading}}</text>
+  </view>
+
+  <scroll-view wx:else scroll-y class="main-scroll">
+    <view class="panel-card interactive-card" hover-class="card-hover">
+      <view class="card-head">
+        <text class="card-title">{{i18n.qualityTitle}}</text>
+      </view>
+
+      <view class="quality-row">
+        <view class="quality-info">
+          <view class="quality-label-wrap">
+            <text class="quality-icon">●</text>
+            <text class="quality-label">{{i18n.duplicateRate}}（原始数据）</text>
+          </view>
+          <text class="quality-value">{{dataQuality.duplicateRate}}%</text>
+        </view>
+        <view class="quality-progress">
+          <view class="progress-fill warn" style="width: {{dataQuality.duplicateRate}}%;"></view>
+        </view>
+      </view>
+
+      <view class="quality-row">
+        <view class="quality-info">
+          <view class="quality-label-wrap">
+            <text class="quality-icon">●</text>
+            <text class="quality-label">{{i18n.abnormalRate}}（异常检测）</text>
+          </view>
+          <text class="quality-value">{{dataQuality.abnormalRate}}%</text>
+        </view>
+        <view class="quality-progress">
+          <view class="progress-fill alert" style="width: {{dataQuality.abnormalRate}}%;"></view>
+        </view>
+      </view>
+
+      <view class="quality-row quality-last">
+        <view class="quality-info">
+          <view class="quality-label-wrap">
+            <text class="quality-icon">●</text>
+            <text class="quality-label">{{i18n.fillRate}}（数据完整度）</text>
+          </view>
+          <text class="quality-value">{{dataQuality.fillRate}}%</text>
+        </view>
+        <view class="quality-progress">
+          <view class="progress-fill good" style="width: {{dataQuality.fillRate}}%;"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="panel-card interactive-card" hover-class="card-hover">
+      <view class="card-head">
+        <text class="card-title">{{i18n.tagTitle}}</text>
+      </view>
+
+      <view class="sub-section">
+        <text class="sub-title">{{i18n.sentimentTitle}}</text>
+        <view class="chart-wrap donut-wrap">
+          <ec-canvas id="sentimentChart" canvas-id="sentimentChartCanvas" ec="{{ecSentiment}}" echarts="{{echarts}}"></ec-canvas>
+        </view>
+      </view>
+
+      <view class="sub-section sub-section-last">
+        <text class="sub-title">{{i18n.contentTypeTitle}}</text>
+        <view class="chart-wrap bar-wrap">
+          <ec-canvas id="contentTypeChart" canvas-id="contentTypeChartCanvas" ec="{{ecContentType}}" echarts="{{echarts}}"></ec-canvas>
+        </view>
+      </view>
+    </view>
+
+    <view class="panel-card interactive-card" hover-class="card-hover">
+      <view class="card-head">
+        <text class="card-title">{{i18n.attributionTitle}}</text>
+      </view>
+      <text class="card-desc">{{i18n.attributionDesc}}</text>
+      <view class="chart-wrap pie-wrap">
+        <ec-canvas id="attributionChart" canvas-id="attributionChartCanvas" ec="{{ecAttribution}}" echarts="{{echarts}}"></ec-canvas>
+      </view>
+    </view>
+
+    <view class="panel-card interactive-card" hover-class="card-hover">
+      <view class="card-head">
+        <text class="card-title">{{i18n.lineageTitle}}</text>
+      </view>
+
+      <scroll-view scroll-x class="lineage-scroll" show-scrollbar="false">
+        <view class="lineage-track">
+          <block wx:for="{{lineageNodes}}" wx:key="id">
+            <view class="lineage-node {{item.id === activeLineageNodeId ? 'lineage-node-active' : ''}}" data-id="{{item.id}}" bindtap="onLineageTap" hover-class="lineage-node-hover">
+              <text class="lineage-node-name">{{item.name}}</text>
+              <text class="lineage-node-count">{{item.recordCount}} 条</text>
+            </view>
+            <text wx:if="{{index < lineageNodes.length - 1}}" class="lineage-arrow">→</text>
+          </block>
+        </view>
+      </scroll-view>
+
+      <view wx:if="{{activeLineageNode}}" class="lineage-detail">
+        <text class="lineage-detail-title">{{i18n.lineageDetailTitle}}</text>
+        <text class="lineage-detail-text">{{activeLineageNode.description}}</text>
+        <view class="lineage-metrics">
+          <text class="lineage-metric">记录数：{{activeLineageNode.recordCount}}</text>
+          <text class="lineage-metric">质量分：{{activeLineageNode.qualityScore}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{lineageEdges.length > 0}}" class="lineage-rules">
+        <text class="lineage-detail-title">{{i18n.lineageRuleTitle}}</text>
+        <view class="lineage-rule-item" wx:for="{{lineageEdges}}" wx:key="index">
+          {{item.fromName}} → {{item.toName}}：{{item.rule}}
+        </view>
+      </view>
+    </view>
+
+    <view class="panel-card interactive-card" hover-class="card-hover">
+      <view class="card-head">
+        <text class="card-title">{{i18n.rawTitle}}</text>
+      </view>
+      <text class="card-desc">{{i18n.rawDesc}}</text>
+      <view wx:if="{{rawSamples.length === 0}}" class="raw-empty">暂无原始数据，请先执行抓取任务</view>
+      <view wx:else>
+        <view class="raw-item" wx:for="{{rawSamples}}" wx:key="id">
+          <view class="raw-head">
+            <text class="raw-source">{{item.source}}</text>
+            <text class="raw-tag {{item.sentimentClass}}">{{item.sentimentText}}</text>
+          </view>
+          <text class="raw-title">{{item.title}}</text>
+          <text class="raw-content">{{item.content}}</text>
+          <view class="raw-foot">
+            <text class="raw-meta">类型：{{item.contentType}}</text>
+            <text class="raw-meta">互动：{{item.engagement}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

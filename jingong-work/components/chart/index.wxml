@@ -1,0 +1,11 @@
+<view class="chart-container" style="width: {{width}}px; height: {{height}}px;">
+  <canvas 
+    type="2d"
+    id="{{canvasId}}"
+    class="chart-canvas"
+    bindtouchstart="onTouchStart"
+    bindtouchmove="onTouchMove"
+    bindtouchend="onTouchEnd"
+    style="width: {{width}}px; height: {{height}}px;">
+  </canvas>
+</view>

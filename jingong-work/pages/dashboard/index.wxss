@@ -1,0 +1,258 @@
+page {
+  background: #f4f6fa;
+}
+
+.dashboard-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 20rpx;
+}
+
+.hero-card {
+  background: linear-gradient(130deg, #fff7ee 0%, #ffffff 55%, #fff3e4 100%);
+  border-radius: 24rpx;
+  padding: 24rpx;
+  box-shadow: 0 10rpx 28rpx rgba(249, 115, 22, 0.12);
+  margin-bottom: 18rpx;
+  display: flex;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.hero-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-title {
+  color: #111827;
+  font-size: 40rpx;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.hero-subtitle {
+  margin-top: 8rpx;
+  color: #6b7280;
+  font-size: 24rpx;
+  line-height: 1.4;
+}
+
+.hero-status {
+  margin-top: 14rpx;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.status-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 8rpx rgba(34, 197, 94, 0.14);
+}
+
+.status-text {
+  color: #334155;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.status-time {
+  color: #94a3b8;
+  font-size: 22rpx;
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.hero-btn {
+  min-width: 130rpx;
+  height: 58rpx;
+  border-radius: 16rpx;
+  background: #f97316;
+  color: #ffffff;
+  font-size: 24rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-btn-outline {
+  background: #ffffff;
+  color: #f97316;
+  border: 2rpx solid #fed7aa;
+}
+
+.quick-entry-card {
+  margin-bottom: 18rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+  box-shadow: 0 8rpx 20rpx rgba(15, 23, 42, 0.06);
+  padding: 20rpx;
+}
+
+.quick-entry-head {
+  margin-bottom: 12rpx;
+}
+
+.quick-entry-title {
+  color: #0f172a;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.quick-entry-row {
+  display: flex;
+  gap: 12rpx;
+}
+
+.quick-entry-btn {
+  flex: 1;
+  border-radius: 14rpx;
+  border: 2rpx solid #ffe3cd;
+  background: linear-gradient(135deg, #fff7ef 0%, #ffffff 100%);
+  padding: 16rpx;
+  box-sizing: border-box;
+  transition: all 0.18s ease;
+}
+
+.quick-entry-btn-hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 8rpx 16rpx rgba(249, 115, 22, 0.16);
+  border-color: #ffb37a;
+}
+
+.quick-entry-name {
+  color: #ea580c;
+  font-size: 28rpx;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.quick-entry-desc {
+  margin-top: 6rpx;
+  display: block;
+  color: #64748b;
+  font-size: 22rpx;
+  line-height: 1.45;
+}
+
+.kpi-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12rpx;
+  margin-bottom: 18rpx;
+}
+
+kpi-card {
+  flex: 1;
+  min-width: 0;
+  display: block;
+}
+
+.alert-card,
+.hotword-card {
+  margin-top: 16rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+  box-shadow: 0 8rpx 20rpx rgba(15, 23, 42, 0.06);
+  padding: 20rpx;
+}
+
+.section-head {
+  margin-bottom: 10rpx;
+}
+
+.section-title {
+  color: #0f172a;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.empty-text {
+  color: #94a3b8;
+  font-size: 24rpx;
+}
+
+.alert-item {
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.alert-item:last-child {
+  border-bottom: none;
+}
+
+.alert-title {
+  display: block;
+  color: #b91c1c;
+  font-size: 25rpx;
+  font-weight: 700;
+}
+
+.alert-summary {
+  margin-top: 6rpx;
+  display: block;
+  color: #475569;
+  font-size: 23rpx;
+  line-height: 1.5;
+}
+
+.hotword-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.hotword-chip {
+  background: #fff7ed;
+  border: 1rpx solid #fed7aa;
+  color: #ea580c;
+  border-radius: 999rpx;
+  padding: 8rpx 16rpx;
+  font-size: 23rpx;
+}
+
+ec-canvas {
+  width: 100%;
+  height: 430rpx;
+  display: block;
+}
+
+.loading-wrap {
+  margin-top: 140rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading-spinner {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  border: 6rpx solid rgba(249, 115, 22, 0.22);
+  border-top-color: #f97316;
+  animation: spin 0.9s linear infinite;
+}
+
+.loading-text {
+  margin-top: 16rpx;
+  color: #94a3b8;
+  font-size: 24rpx;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

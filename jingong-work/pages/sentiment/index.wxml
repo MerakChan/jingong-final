@@ -1,0 +1,69 @@
+﻿<view class="container">
+  <view class="search-wrap">
+    <view class="search-box">
+      <text class="search-icon">{{i18n.searchIcon}}</text>
+      <input
+        class="search-input"
+        value="{{searchQuery}}"
+        placeholder="{{i18n.searchPlaceholder}}"
+        placeholder-class="search-placeholder"
+        confirm-type="search"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+      />
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="main-scroll">
+    <view class="card">
+      <view class="card-header"><text class="card-title">{{i18n.distTitle}}</text></view>
+      <view class="chart-container pie-container">
+        <ec-canvas class="chart-canvas" id="sentiment-pie" canvas-id="sentiment-pie" ec="{{ecPie}}" echarts="{{echarts}}"></ec-canvas>
+      </view>
+      <view class="legend-row">
+        <view class="legend-item"><view class="legend-dot dot-positive"></view><text class="legend-text">{{i18n.positive}} {{sentimentData.positive}}%</text></view>
+        <view class="legend-item"><view class="legend-dot dot-neutral"></view><text class="legend-text">{{i18n.neutral}} {{sentimentData.neutral}}%</text></view>
+        <view class="legend-item"><view class="legend-dot dot-negative"></view><text class="legend-text">{{i18n.negative}} {{sentimentData.negative}}%</text></view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-header"><text class="card-title">{{i18n.hotTitle}}</text></view>
+      <view class="hot-words-container">
+        <view class="hot-word-tag {{activeHotWord === item ? 'tag-active' : ''}}" wx:for="{{hotWords}}" wx:key="*this" data-word="{{item}}" bindtap="onHotWordTap">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-header"><text class="card-title">{{i18n.trendTitle}}</text></view>
+      <view class="chart-container line-container">
+        <ec-canvas class="chart-canvas" id="sentiment-line" canvas-id="sentiment-line" ec="{{ecLine}}" echarts="{{echarts}}"></ec-canvas>
+      </view>
+    </view>
+
+    <view class="card comment-card">
+      <view class="card-header">
+        <text class="card-title">{{i18n.commentTitle}}</text>
+        <text class="card-subtitle" wx:if="{{activeHotWord}}">{{i18n.filterPrefix}}{{activeHotWord}}</text>
+      </view>
+
+      <block wx:if="{{filteredComments.length === 0}}"><view class="empty-state">{{i18n.empty}}</view></block>
+      <block wx:else>
+        <view class="comment-list">
+          <view class="comment-item" wx:for="{{filteredComments}}" wx:key="index">
+            <view class="comment-header">
+              <view class="user-info">
+                <view class="user-avatar">{{item.user[0]}}</view>
+                <text class="user-name">{{item.user}}</text>
+              </view>
+              <view class="sentiment-badge {{item.sentiment === 'positive' ? 'badge-pos' : (item.sentiment === 'negative' ? 'badge-neg' : 'badge-neu')}}">
+                {{item.sentiment === 'positive' ? i18n.positive : (item.sentiment === 'negative' ? i18n.negative : i18n.neutral)}}
+              </view>
+            </view>
+            <view class="comment-content">{{item.content}}</view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+</view>

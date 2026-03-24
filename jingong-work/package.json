@@ -1,0 +1,20 @@
+{
+  "name": "jinggong-work",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "echarts": "^6.0.0",
+    "echarts-for-weixin": "^1.0.2",
+    "mobx-miniprogram": "^6.12.3",
+    "mobx-miniprogram-bindings": "^5.1.1",
+    "tdesign-miniprogram": "^1.12.3"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "\u6218\u60c5\u5ba4",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "ec-canvas": "../../miniprogram_npm/echarts-for-weixin/index",
+    "kpi-card": "../../components/kpi-card/index",
+    "chart-card": "../../components/chart-card/index"
+  }
+}

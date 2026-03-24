@@ -1,0 +1,8 @@
+<view class="kpi-card">
+  <text class="kpi-title">{{title}}</text>
+  <view class="kpi-value-row">
+    <text class="kpi-value">{{value}}</text>
+    <text class="kpi-unit">{{unit}}</text>
+  </view>
+  <text class="kpi-change {{positive ? 'change-up' : 'change-down'}}">{{change}}</text>
+</view>

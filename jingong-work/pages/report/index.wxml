@@ -1,0 +1,74 @@
+﻿<view class="page-wrap">
+  <view class="page-head">
+    <view>
+      <text class="page-title">{{i18n.title}}</text>
+      <text class="page-subtitle">{{i18n.subtitle}}</text>
+    </view>
+    <view class="page-back" bindtap="onBack">返回</view>
+  </view>
+
+  <scroll-view scroll-y class="main-scroll" scroll-top="{{scrollTop}}">
+    <view class="hero-card">
+      <view class="hero-text">
+        <text class="hero-title">{{i18n.heroTitle}}</text>
+        <text class="hero-subtitle">{{i18n.heroSubtitle}}</text>
+      </view>
+      <view class="type-switch">
+        <view class="switch-item {{reportType === 'daily' ? 'active' : ''}}" data-type="daily" bindtap="onSwitchType">{{i18n.daily}}</view>
+        <view class="switch-item {{reportType === 'weekly' ? 'active' : ''}}" data-type="weekly" bindtap="onSwitchType">{{i18n.weekly}}</view>
+      </view>
+    </view>
+
+    <view class="card summary-card">
+      <view class="card-head">
+        <text class="card-title">{{i18n.summaryTitle}}</text>
+        <text class="card-tip">{{i18n.summaryTip}}</text>
+      </view>
+      <view class="summary-grid">
+        <view class="summary-item">
+          <text class="summary-label">{{i18n.summaryVolume}}</text>
+          <text class="summary-value num-font">{{summaryData.totalData}}</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-label">{{i18n.summaryPositive}}</text>
+          <text class="summary-value num-font pos-color">{{summaryData.positiveRate}}%</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-label">{{i18n.summaryKeyword}}</text>
+          <text class="summary-value">{{summaryData.hotWords || '--'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="generate-panel" wx:if="{{reportStatus === 'idle'}}">
+      <text class="generate-title">{{i18n.generateTitle}}</text>
+      <text class="generate-desc">{{i18n.generateDesc}}</text>
+      <button class="btn-generate" bindtap="onGenerateReport">{{i18n.generateBtn}}</button>
+    </view>
+
+    <view class="loading-panel" wx:elif="{{reportStatus === 'generating'}}">
+      <view class="ai-spinner"><view class="spinner-circle"></view><view class="spinner-circle inner"></view></view>
+      <text class="loading-text">{{i18n.loadingText}}</text>
+      <view class="loading-progress"><view class="progress-bar" style="width: {{progress}}%"></view></view>
+      <text class="loading-percent">{{progress}}%</text>
+    </view>
+
+    <view class="card report-card" wx:elif="{{reportStatus === 'done'}}">
+      <view class="card-head">
+        <view class="report-title-wrap"><text class="ai-badge">AI</text><text class="card-title">{{i18n.reportTitle}}</text></view>
+        <text class="report-time">{{i18n.latestLabel}} {{generateTime}}</text>
+      </view>
+
+      <view class="report-content">
+        <rich-text nodes="{{renderedHtml}}"></rich-text>
+        <view class="cursor" wx:if="{{isTyping}}"></view>
+      </view>
+
+      <view class="action-row" wx:if="{{!isTyping}}">
+        <button class="btn-action btn-outline" bindtap="onShare">{{i18n.shareBtn}}</button>
+        <button class="btn-action btn-outline" bindtap="onExport">{{i18n.exportBtn}}</button>
+        <button class="btn-action btn-primary" bindtap="onGenerateReport">{{i18n.regenerateBtn}}</button>
+      </view>
+    </view>
+  </scroll-view>
+</view>

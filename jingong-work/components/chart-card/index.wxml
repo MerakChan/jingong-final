@@ -1,0 +1,9 @@
+<view class="chart-card">
+  <view class="chart-card-head">
+    <view class="head-mark"></view>
+    <text class="chart-title">{{title}}</text>
+  </view>
+  <view class="chart-body">
+    <slot></slot>
+  </view>
+</view>

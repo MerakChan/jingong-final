@@ -1,0 +1,67 @@
+# WeChat Mini Program
+
+# Dependencies
+node_modules/
+miniprogram_npm/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build output
+dist/
+build/
+*.log
+
+# Configuration
+project.config.json
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# WeChat developer tool
+*.wxc
+*.wxs
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Debug
+*.map
+*.debug
+
+# Test
+coverage/
+*.test.js
+*.spec.js
+__tests__/
+
+# CI
+.travis.yml
+.gitlab-ci.yml
+
+# Documentation
+*.md
+*.rst
+README*
+
+# Other
+*.zip
+*.rar
+*.tar.gz
+*.7z

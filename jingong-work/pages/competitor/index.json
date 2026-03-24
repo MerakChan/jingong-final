@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "竞品监控",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "ec-canvas": "../../miniprogram_npm/echarts-for-weixin/index",
+    "chart-card": "../../components/chart-card/index"
+  }
+}
